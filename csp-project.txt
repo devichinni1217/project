@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converting Barren Lands into Green Zones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-image: url('https://images.unsplash.com/photo-1476231682828-37e571bc172f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #2d2a2ad2;
+            line-height: 1.6;
+        }
+
+        .overlay {
+            background-color: rgba(158, 241, 188, 0.863);
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #0c5422;
+            color: rgba(34, 152, 76, 0.773);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(193, 222, 89, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 4px;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2E8B57;
+            color: white;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .main-title {
+            text-align: left;
+            margin: 2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #2E8B57;
+            color: #1b5b0cb7;
+        }
+
+        .login-container {
+            background-color: white;
+            max-width: 600px;
+            margin: 3rem auto;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2E8B57;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #3CB371;
+        }
+
+        .social-login {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .social-login p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: #2E8B57;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .home-content {
+            padding: 2rem 0;
+        }
+
+        .home-content h2 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .home-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .video-item {
+            flex: 1 1 300px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-item iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .video-item h3 {
+            margin: 1rem 0 0.5rem;
+            color: #2E8B57;
+        }
+
+        .contact-section {
+            padding: 2rem 0;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            grid-column: 1 / -1;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: #2E8B57;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            background-color: #3CB371;
+        }
+
+        .contact-details {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .contact-map {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: #2E8B57;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Registration specific styles */
+        .land-selection {
+            margin-top: 2rem;
+            border-top: 1px solid #ddd;
+            padding-top: 2rem;
+        }
+
+        .land-options {
+            display: none;
+            margin-top: 1rem;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .land-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .land-card:hover {
+            border-color: #2E8B57;
+        }
+
+        .land-card input {
+            margin-right: 1rem;
+        }
+
+        .land-card img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 1rem;
+        }
+
+        .land-card-info h4 {
+            color: #2E8B57;
+            margin-bottom: 0.3rem;
+        }
+
+        .land-card-info p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .confirmation-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #f0f8f0;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .confirmation-message h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+        
+        /* Added styles for better spacing and typography */
+        .mission-statement {
+            background-color: #f0f8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #2E8B57;
+        }
+        
+        .highlight {
+            font-weight: bold;
+            color: #2E8B57;
+        }
+        
+        .team-section {
+            margin-top: 2rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .team-member {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #2E8B57;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <header>
+            <div class="container header-content">
+                <a href="#" class="logo">Green Revival</a>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" onclick="showSection('about')">About</a></li>
+                        <li><a href="#" onclick="showSection('registration')">Registration</a></li>
+                        <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+                        <li class="dropdown">
+                            <a href="#">More</a>
+                            <div class="dropdown-content">
+                                <a href="#" onclick="showSection('barren-lands')">Barren Lands</a>
+                                <a href="#" onclick="showSection('volunteer')">Volunteer</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <h1 class="main-title">Converting Barren Lands into Green Zones</h1>
+
+            <!-- Home Section -->
+            <section id="home" class="home-content">
+                <h2>Welcome to Our Green Initiative</h2>
+                <p>Our mission is to transform barren and degraded lands into thriving green zones through sustainable practices and community involvement. By implementing innovative techniques and engaging local communities, we aim to restore ecosystems, combat climate change, and create sustainable livelihoods.</p>
+                
+                <p>Every year, millions of hectares of land become barren due to deforestation, overgrazing, and unsustainable agricultural practices. Our project focuses on reversing this trend by planting native species, improving soil quality, and implementing water conservation methods.</p>
+                
+                <div class="mission-statement">
+                    <p><span class="highlight">In India, there are many barren lands.</span> Our aim is to create an eco-friendly platform for people who are interested in planting trees but don't know where to plant them. By using this website, we are taking a step toward saving nature and protecting the Earth.</p>
+                </div>
+                
+                <h3>Educational Videos</h3>
+                <p>Here are some videos to learn about how to convert barren lands into green zones:</p>
+                
+                <div class="video-container">
+                    <div class="video-item">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/aP_GDVr_9xA?si=LGf3PUczdsnaUmBB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Converting Barren Lands into Green Areas</h3>
+                        <p>In this video we can see how barren lands are converted into green zones</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/zFmeeMZioio?si=eT80UbyYTQVC6dSL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Our Goal: Everyone Can Plant Trees in Barren Lands</h3>
+                        <p>Learn how individuals can contribute to land restoration</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/shEbB_TPDac?si=SDx6iYl8-tBqfMwj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Teamwork Achieves Success</h3>
+                        <p>The results after converting barren lands into green zones</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="home-content hidden">
+                <h2>About Our Initiative</h2>
+                <p>Green Revival is a community-driven initiative focused on restoring India's barren lands through sustainable practices and community engagement. We bridge the gap between people who want to plant trees and available barren lands that need restoration.</p>
+                
+                <div class="mission-statement">
+                    <p><span class="highlight">"By using this platform, we are taking a significant step toward saving nature and protecting the Earth."</span></p>
+                </div>
+                
+                <h3>Our Mission</h3>
+                <p>To create a network of environmentally conscious individuals and organizations working together to:</p>
+                <ul>
+                    <li>Identify and map barren lands across India</li>
+                    <li>Connect landowners with volunteers and environmentalists</li>
+                    <li>Provide resources and knowledge for effective land restoration</li>
+                    <li>Monitor and maintain restored green zones</li>
+                </ul>
+                
+                <div class="team-section">
+                    <h3>Our Team</h3>
+                    <p>Our team consists of environmental scientists, agronomists, and community development experts working together to create sustainable solutions for reducing barren lands.</p>
+                    
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Team Member">
+                            <h4>Nulaka Nirosha</h4>
+                            <p>Founder & Environmental Scientist</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Team Member">
+                            <h4>kachhalla.deepthi</h4>
+                            <p>Founder & Environmental Scientist</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Team Member">
+                            <h4>kosuru.lakshmi parvathi</h4>
+                            <p>Soil Specialist</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member">
+                            <h4>karri.jahnavi</h4>
+                            <p>Community Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Our Approach</h3>
+                <p>We follow a four-step approach to land restoration:</p>
+                <ol>
+                    <li><strong>Assessment:</strong> Detailed analysis of soil conditions and local ecosystem</li>
+                    <li><strong>Planning:</strong> Customized solutions for each location</li>
+                    <li><strong>Implementation:</strong> Community-driven execution</li>
+                    <li><strong>Monitoring:</strong> Long-term tracking of results</li>
+                </ol>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section hidden">
+                <h2>Contact Us</h2>
+                <p>Have questions or want to get involved in our initiative? Reach out to us through any of the following channels:</p>
+                
+                <div class="contact-info">
+                    <h3>Our Contact Information</h3>
+                    
+                    <div class="contact-details">
+                        <h4>Headquarters</h4>
+                        <p><strong>Address:</strong> 123 Green Street, Eco City, EC 12345</p>
+                        <p><strong>Email:</strong> nulakanirosha@gmail.com</p>
+                        <p><strong>Phone:</strong> +91 8790630768</p>
+                        
+                        <h4>Contact Online</h4>
+                        <p><strong>Andhra Pradesh Coordinator:</strong> +91 9876543210</p>
+                        <p><strong>General Inquiries:</strong> info@greenrevival.org</p>
+                        
+                        <a href="tel:+918790630768" class="contact-btn">Emergency Hotline</a>
+                    </div>
+                    
+                    <div class="contact-map">
+                        <h4>Our Location</h4>
+                        <!-- Placeholder for map -->
+                        <div style="background: #ddd; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                            [Map would be displayed here]
+                        </div>
+                        <p style="margin-top: 1rem;">We're located in the heart of the city, easily accessible by public transportation.</p>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h4>Send us a Message</h4>
+                        <form id="contactForm">
+                            <input type="text" placeholder="Your Name" required>
+                            <input type="email" placeholder="Your Email" required>
+                            <input type="text" placeholder="Subject">
+                            <textarea placeholder="Your Message" required></textarea>
+                            <button type="submit" class="contact-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Section -->
+            <section id="registration" class="home-content hidden">
+                <h2>Join Our Movement</h2>
+                <p>Register to become part of our growing community of environmental enthusiasts, volunteers, and supporters. By registering, you'll receive updates on our projects, volunteer opportunities, and ways to contribute.</p>
+                
+                <div class="login-container">
+                    <h2>Registration Form</h2>
+                    <form id="registrationForm" onsubmit="submitRegistration(event)">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number</label>
+                            <input type="tel" id="reg-phone" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-role">I want to:</label>
+                            <select id="reg-role" required>
+                                <option value="">-- Select Your Role --</option>
+                                <option value="volunteer">Volunteer for planting</option>
+                                <option value="landowner">Register my barren land</option>
+                                <option value="donor">Donate to the cause</option>
+                                <option value="all">All of the above</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-district">Select District</label>
+                            <select id="reg-district" required onchange="showLandOptions(this.value)">
+                                <option value="">-- Select Your District --</option>
+                                <option value="srikakulam">Srikakulam</option>
+                                <option value="vijayanagaram">Vijayanagaram</option>
+                                <option value="visakhapatnam">Visakhapatnam</option>
+                                <option value="east-godavari">East Godavari</option>
+                                <option value="west-godavari">West Godavari</option>
+                                <option value="krishna">Krishna</option>
+                                <option value="guntur">Guntur</option>
+                                <option value="prakasam">Prakasam</option>
+                                <option value="nellore">Nellore</option>
+                                <option value="kadapa">Kadapa</option>
+                            </select>
+                        </div>
+                        
+                        <div id="land-selection" class="land-selection">
+                            <h3>Select Barren Land to Adopt</h3>
+                            <p>Choose from available barren lands in your district that you're interested in helping restore:</p>
+                            
+                            <div id="srikakulam-lands" class="land-options">
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land1" value="land1" required>
+                                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Barren Land in Srikakulam">
+                                    <div class="land-card-info">
+                                        <h4>Kalinga Wasteland</h4>
+                                        <p>5 acres, Srikakulam District</p>
+                                        <p>Former agricultural land, degraded since 2010</p>
+                                    </div>
+                                </div>
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land2" value="land2">
+                                    <img src="https://images.unsplash.com/photo-1516054575922-f0b8eeadec1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Barren Land in Srikakulam">
+                                    <div class="land-card-info">
+                                        <h4>Coastal Barren Patch</h4>
+                                        <p>3 acres, Srikakulam District</p>
+                                        <p>Affected by soil salinity, needs restoration</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="visakhapatnam-lands" class="land-options">
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land3" value="land3">
+                                    <img src="https://images.unsplash.com/photo-1560258018-c7db7645254e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Barren Land in Visakhapatnam">
+                                    <div class="land-card-info">
+                                        <h4>Araku Valley Degraded Land</h4>
+                                        <p>8 acres, Visakhapatnam District</p>
+                                        <p>Former forest area, needs native species planting</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- More land options for other districts would go here -->
+                        </div>
+                        
+                        <button type="submit" class="login-btn">Register Now</button>
+                    </form>
+                    
+                    <div id="confirmation-message" class="confirmation-message">
+                        <h3>Thank You for Registering!</h3>
+                        <p>We've received your registration and will contact you shortly with more information about how you can participate in our green initiative.</p>
+                        <p>Together, we can make a difference!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Barren Lands Section -->
+            <section id="barren-lands" class="home-content hidden">
+                <h2>Barren Lands in Our Network</h2>
+                <p>Explore the barren lands currently registered in our system that are available for restoration projects. Each location has been assessed by our team and is ready for adoption by individuals or groups.</p>
+                
+                <div class="video-container">
+                    <div class="video-item">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Barren Land" style="width:100%; height:auto; border-radius:4px;">
+                        <h3>Srikakulam District</h3>
+                        <p>5 acres of former agricultural land, degraded since 2010. Ideal for native species planting.</p>
+                        <button class="contact-btn" onclick="showSection('registration')">Adopt This Land</button>
+                    </div>
+                    <div class="video-item">
+                        <img src="https://images.unsplash.com/photo-1560258018-c7db7645254e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Barren Land" style="width:100%; height:auto; border-radius:4px;">
+                        <h3>Visakhapatnam District</h3>
+                        <p>8 acres of former forest area in Araku Valley. Needs native species planting.</p>
+                        <button class="contact-btn" onclick="showSection('registration')">Adopt This Land</button>
+                    </div>
+                    <div class="video-item">
+                        <img src="https://images.unsplash.com/photo-1516054575922-f0b8eeadec1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Barren Land" style="width:100%; height:auto; border-radius:4px;">
+                        <h3>East Godavari District</h3>
+                        <p>3 acres affected by soil salinity. Requires special restoration techniques.</p>
+                        <button class="contact-btn" onclick="showSection('registration')">Adopt This Land</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Volunteer Section -->
+            <section id="volunteer" class="home-content hidden">
+                <h2>Volunteer Opportunities</h2>
+                <p>Join our team of dedicated volunteers working to restore barren lands across the region. No prior experience is necessary - we provide training and all the tools needed.</p>
+                
+                <div class="mission-statement">
+                    <p><span class="highlight">"The best time to plant a tree was 20 years ago. The second best time is now."</span> - Chinese Proverb</p>
+                </div>
+                
+                <h3>Upcoming Events</h3>
+                <div class="video-container">
+                    <div class="video-item">
+                        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Planting Event" style="width:100%; height:auto; border-radius:4px;">
+                        <h3>Community Planting Day</h3>
+                        <p><strong>Date:</strong> June 5, 2023 (World Environment Day)</p>
+                        <p><strong>Location:</strong> Srikakulam District</p>
+                        <p>Join us for a day of planting native species and learning about land restoration.</p>
+                        <button class="contact-btn" onclick="showSection('registration')">Register as Volunteer</button>
+                    </div>
+                    <div class="video-item">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Workshop" style="width:100%; height:auto; border-radius:4px;">
+                        <h3>Soil Restoration Workshop</h3>
+                        <p><strong>Date:</strong> July 15, 2023</p>
+                        <p><strong>Location:</strong> Visakhapatnam</p>
+                        <p>Learn techniques for improving soil quality in degraded lands.</p>
+                        <button class="contact-btn" onclick="showSection('registration')">Register for Workshop</button>
+                    </div>
+                </div>
+                
+                <h3>Volunteer Roles</h3>
+                <ul>
+                    <li><strong>Planting Volunteers:</strong> Help with tree planting and maintenance</li>
+                    <li><strong>Education Volunteers:</strong> Teach communities about sustainable practices</li>
+                    <li><strong>Monitoring Volunteers:</strong> Track growth and health of restored areas</li>
+                    <li><strong>Coordinators:</strong> Help organize events and volunteer groups</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2023 Green Revival Initiative. All rights reserved.</p>
+                <p>Join us in our mission to restore India's barren lands and create a greener future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Function to show selected section and hide others
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('main section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Function to show land options based on selected district
+        function showLandOptions(district) {
+            // Hide all land options
+            document.querySelectorAll('.land-options').forEach(option => {
+                option.style.display = 'none';
+            });
+            
+            // Show the selected district's land options if available
+            const selectedOption = document.getElementById(`${district}-lands`);
+            if (selectedOption) {
+                selectedOption.style.display = 'block';
+                document.getElementById('land-selection').style.display = 'block';
+            } else {
+                document.getElementById('land-selection').style.display = 'none';
+            }
+        }
+        
+        // Function to handle form submission
+        function submitRegistration(event) {
+            event.preventDefault();
+            
+            // Here you would normally send the data to a server
+            // For this example, we'll just show the confirmation message
+            
+            // Hide the form
+            document.getElementById('registrationForm').style.display = 'none';
+            
+            // Show confirmation message
+            document.getElementById('confirmation-message').style.display = 'block';
+            
+            // Scroll to the confirmation message
+            document.getElementById('confirmation-message').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Initialize the page by showing the home section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
